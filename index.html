@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Heti Edzés</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a; --panel: #111; --panel2: #1a1a1a;
+    --green: #4ade80; --green-dim: #1a2e1a;
+    --red: #e74c3c; --amber: #f0c040;
+    --text: #eee; --muted: #888; --muted2: #555;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--bg); color: var(--text);
+    overflow: hidden;
+    user-select: none; -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  button { font-family: inherit; border: none; cursor: pointer; outline: none; -webkit-appearance: none; appearance: none; letter-spacing: 0.03em; color: inherit; }
+  #app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+
+  .header {
+    padding: calc(var(--safe-top) + 16px) 20px 14px;
+    border-bottom: 1px solid var(--panel2);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-shrink: 0; background: var(--bg);
+  }
+  .header h1 { font-size: 17px; font-weight: 700; color: var(--green); letter-spacing: 0.05em; }
+  .header .sub { font-size: 11px; color: var(--muted2); margin-top: 3px; }
+  .header-btn { background: var(--panel2); border-radius: 8px; padding: 8px 12px; font-size: 13px; color: var(--muted); }
+
+  .scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 16px; }
+  .scroll::-webkit-scrollbar { width: 0; }
+
+  .btn-primary { background: var(--green); color: #000; font-weight: 700; padding: 14px 28px; border-radius: 10px; font-size: 15px; }
+  .btn-primary.big { padding: 16px; font-size: 16px; width: 100%; }
+  .btn-secondary { background: var(--panel2); color: var(--muted); font-weight: 700; padding: 14px 24px; border-radius: 10px; font-size: 14px; }
+  .btn-ghost { background: transparent; color: var(--muted2); font-size: 12px; padding: 8px; }
+  .btn-row { display: flex; gap: 10px; }
+
+  /* Home */
+  .home-hero { text-align: center; padding: 24px 0 12px; }
+  .home-hero .icon { font-size: 56px; }
+  .home-hero .count { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  .menu-card {
+    background: var(--panel); border-radius: 14px; padding: 18px 20px; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 16px; border: 1px solid var(--panel2);
+  }
+  .menu-card:active { background: var(--panel2); }
+  .menu-card .m-icon { font-size: 28px; }
+  .menu-card .m-title { font-size: 16px; font-weight: 700; color: var(--text); }
+  .menu-card .m-desc { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .menu-card .m-arrow { margin-left: auto; color: var(--muted2); font-size: 20px; }
+
+  /* List cards */
+  .ex-card {
+    background: var(--panel); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px;
+    border: 2px solid transparent; display: flex; align-items: center; gap: 12px;
+  }
+  .ex-card.active { background: var(--green-dim); border-color: var(--green); }
+  .ex-card.done { opacity: 0.45; }
+  .ex-card .icon { font-size: 26px; flex-shrink: 0; }
+  .ex-card .body { flex: 1; min-width: 0; }
+  .ex-card .name { font-size: 14px; font-weight: 500; }
+  .ex-card.active .name { color: var(--green); font-weight: 700; }
+  .ex-card .meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .ex-card .target { font-size: 11px; color: var(--muted2); margin-top: 2px; font-style: italic; }
+  .ex-card .check { color: var(--green); font-size: 18px; }
+  .ex-card .chev { color: var(--muted2); font-size: 18px; }
+
+  /* Editor */
+  .editor-item {
+    background: var(--panel); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 10px; border: 1px solid var(--panel2);
+    transition: transform 0.05s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  }
+  .editor-item.dragging { opacity: 0.9; box-shadow: 0 8px 24px rgba(0,0,0,0.6); border-color: var(--green); z-index: 100; }
+  .editor-item .handle { font-size: 20px; color: var(--muted2); cursor: grab; touch-action: none; padding: 4px 2px; }
+  .editor-item .e-icon { font-size: 22px; }
+  .editor-item .e-body { flex: 1; min-width: 0; }
+  .editor-item .e-name { font-size: 13px; font-weight: 600; }
+  .editor-item .e-cfg { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .editor-item .e-edit { background: var(--panel2); border-radius: 7px; padding: 7px 9px; font-size: 12px; color: var(--green); }
+  .editor-item .e-del { background: transparent; color: var(--muted2); font-size: 18px; padding: 4px 6px; }
+
+  .add-bar { display: flex; align-items: center; gap: 8px; margin: 8px 0 16px; }
+  .add-bar .line { flex: 1; height: 1px; background: var(--panel2); }
+  .add-bar .label { font-size: 11px; color: var(--muted2); }
+
+  .pool-item {
+    background: var(--panel); border-radius: 10px; padding: 11px 14px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px; border: 1px dashed var(--panel2);
+  }
+  .pool-item:active { background: var(--panel2); }
+  .pool-item .p-icon { font-size: 20px; }
+  .pool-item .p-name { font-size: 13px; flex: 1; }
+  .pool-item .p-target { font-size: 10px; color: var(--muted2); }
+  .pool-item .p-add { color: var(--green); font-size: 22px; font-weight: 700; }
+
+  /* Config screen */
+  .cfg-section { background: var(--panel); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .cfg-title { font-size: 13px; color: var(--muted); margin-bottom: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .cfg-desc { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 6px; }
+  .cfg-target { font-size: 12px; color: var(--green); margin-bottom: 10px; }
+  .cfg-tip { font-size: 11px; color: var(--amber); font-style: italic; line-height: 1.5; }
+  .set-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .set-row .set-label { font-size: 13px; color: var(--muted); width: 64px; }
+  .stepper { display: flex; align-items: center; gap: 0; background: var(--panel2); border-radius: 8px; overflow: hidden; }
+  .stepper button { width: 38px; height: 38px; font-size: 20px; font-weight: 700; color: var(--green); background: transparent; }
+  .stepper button:active { background: #222; }
+  .stepper .val { min-width: 54px; text-align: center; font-size: 15px; font-weight: 700; }
+  .stepper .unit { font-size: 11px; color: var(--muted2); margin-left: 2px; }
+  .set-controls { display: flex; gap: 8px; margin-top: 6px; }
+  .pill-btn { background: var(--panel2); border-radius: 8px; padding: 8px 14px; font-size: 12px; color: var(--muted); }
+  .pill-btn.green { color: var(--green); }
+
+  /* Settings */
+  .setting-row { background: var(--panel); border-radius: 12px; padding: 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+  .setting-row .s-label { font-size: 14px; }
+  .setting-row .s-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .toggle { width: 52px; height: 30px; border-radius: 15px; background: var(--panel2); position: relative; transition: background 0.2s; flex-shrink: 0; }
+  .toggle.on { background: var(--green); }
+  .toggle .knob { width: 24px; height: 24px; border-radius: 50%; background: #fff; position: absolute; top: 3px; left: 3px; transition: left 0.2s; }
+  .toggle.on .knob { left: 25px; }
+  .lang-switch { display: flex; gap: 6px; }
+  .lang-btn { padding: 8px 16px; border-radius: 8px; background: var(--panel2); font-size: 13px; font-weight: 700; color: var(--muted); }
+  .lang-btn.active { background: var(--green); color: #000; }
+
+  /* Runner */
+  .runner { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .progress-bar { display: flex; gap: 3px; padding: 12px 16px 0; flex-shrink: 0; }
+  .progress-seg { flex: 1; height: 5px; border-radius: 3px; background: var(--panel2); transition: background 0.3s; }
+  .progress-seg.done { background: var(--green); }
+  .progress-seg.current { background: var(--amber); }
+  .progress-info { text-align: center; font-size: 11px; color: var(--muted2); padding: 6px 16px 0; flex-shrink: 0; }
+
+  .runner-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 24px; text-align: center; min-height: 0; overflow-y: auto; }
+  .runner-main .ph-icon { font-size: 44px; margin-bottom: 8px; }
+  .runner-main h2 { font-size: 21px; font-weight: 700; color: var(--green); margin-bottom: 4px; }
+  .runner-main .setinfo { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .runner-main .target { font-size: 12px; color: var(--muted2); margin-bottom: 12px; font-style: italic; }
+  .runner-main .desc { font-size: 13px; color: #bbb; line-height: 1.65; max-width: 480px; margin: 4px auto 10px; }
+  .runner-main .tip { font-size: 11px; color: var(--amber); line-height: 1.5; max-width: 440px; margin: 0 auto 16px; font-style: italic; }
+  .runner-main .rest-label { font-size: 16px; color: var(--muted); margin-top: 14px; }
+  .runner-main .next-up { font-size: 12px; color: var(--muted2); margin-top: 6px; }
+
+  .timer-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+  .timer-wrap .tval { position: absolute; font-size: 34px; font-weight: 700; }
+  .timer-wrap .tval.warn { color: var(--red); }
+  .rep-badge { font-size: 40px; font-weight: 700; color: var(--text); margin: 6px 0 12px; }
+
+  .runner-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; padding: 8px 0; }
+  .runner-foot { flex-shrink: 0; padding: 8px 16px calc(var(--safe-bottom) + 12px); display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--panel2); }
+  .runner-foot .clock { font-size: 14px; color: var(--muted); }
+
+  .done-screen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; text-align: center; }
+  .done-screen .bigicon { font-size: 64px; margin-bottom: 18px; }
+  .done-screen h1 { font-size: 26px; color: var(--green); margin-bottom: 8px; }
+  .done-screen .stat { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+  .done-screen .stats { margin-bottom: 28px; }
+
+  .empty { text-align: center; color: var(--muted2); font-size: 13px; padding: 30px 20px; line-height: 1.6; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ============================================================
+   HETI EDZÉS — PWA workout app
+   ============================================================ */
+
+const STORE_KEY = "heti_edzes_state_v1";
+const DEFAULT_PLAN_IDS = ["warmup","plank","deadbug","glutebridge","pushup","bulgariansplit","superman","cooldown"];
+
+const I18N = {
+  HU: {
+    appTitle: "HETI EDZÉS", appSub: "saját testsúly · otthon",
+    start: "EDZÉS INDÍTÁSA", editPlan: "Edzésterv szerkesztése", editPlanDesc: "Gyakorlatok, körök, ismétlések",
+    settings: "Beállítások", settingsDesc: "Nyelv, hangok, pihenőidők",
+    planCount: (n) => `${n} gyakorlat a tervben`,
+    back: "← Vissza", done: "Kész", save: "Mentés",
+    editorTitle: "EDZÉSTERV", editorSub: "Húzd a fogantyút az átrendezéshez",
+    addExercise: "Gyakorlat hozzáadása", poolTitle: "Választható gyakorlatok",
+    sets: "kör", rep: "ism.", sec: "mp", perSide: "/oldal",
+    cfgTitle: "BEÁLLÍTÁS", cfgSets: "Körök és terhelés", cfgRest: "Pihenő a gyakorlat után",
+    setLabel: (i) => `${i}. kör`, addSet: "+ Kör", removeSet: "− Kör",
+    reps: "Ismétlés", duration: "Időtartam", restAfter: "Pihenő utána",
+    useDefault: "Alapérték", muscles: "Célizmok",
+    settingsTitle: "BEÁLLÍTÁSOK", language: "Nyelv", sounds: "Hangos visszaszámlálás", soundsSub: "Az utolsó 5 mp bemondása",
+    keepAwake: "Képernyő ébrentartása", keepAwakeSub: "Edzés közben nem alszik el", restDefaults: "Alapértelmezett pihenők",
+    restBetweenSets: "Körök között", restBetweenEx: "Gyakorlatok között", resetPlan: "Terv visszaállítása alapra",
+    runnerTitle: "EDZÉS", restSet: "Pihenő (körök között)", restEx: "Pihenő", nextUp: "Következik:",
+    pause: "Szünet", resume: "Folytatás", skip: "Tovább →", doneBtn: "Kész ✓", skipRest: "Pihenő kihagyása →",
+    exOf: (a,b) => `${a}. / ${b} gyakorlat`, setOf: (a,b) => `${a}. kör / ${b}`,
+    quit: "Kilépés", finishTitle: "Kész!", totalTime: "Teljes idő", exercisesDone: "Elvégzett gyakorlat",
+    again: "Vissza a kezdőképernyőre", emptyPlan: "Üres a terved. Adj hozzá gyakorlatokat a szerkesztőben!",
+    confirmReset: "Biztosan visszaállítod az alapértelmezett tervet? A jelenlegi módosításaid elvesznek.",
+  },
+  EN: {
+    appTitle: "WEEKLY WORKOUT", appSub: "bodyweight · at home",
+    start: "START WORKOUT", editPlan: "Edit workout plan", editPlanDesc: "Exercises, sets, reps",
+    settings: "Settings", settingsDesc: "Language, sounds, rest times",
+    planCount: (n) => `${n} exercises in plan`,
+    back: "← Back", done: "Done", save: "Save",
+    editorTitle: "WORKOUT PLAN", editorSub: "Drag the handle to reorder",
+    addExercise: "Add exercise", poolTitle: "Available exercises",
+    sets: "sets", rep: "reps", sec: "s", perSide: "/side",
+    cfgTitle: "CONFIGURE", cfgSets: "Sets and load", cfgRest: "Rest after exercise",
+    setLabel: (i) => `Set ${i}`, addSet: "+ Set", removeSet: "− Set",
+    reps: "Reps", duration: "Duration", restAfter: "Rest after",
+    useDefault: "Default", muscles: "Target muscles",
+    settingsTitle: "SETTINGS", language: "Language", sounds: "Spoken countdown", soundsSub: "Announces the last 5 seconds",
+    keepAwake: "Keep screen awake", keepAwakeSub: "Won't sleep during a workout", restDefaults: "Default rest periods",
+    restBetweenSets: "Between sets", restBetweenEx: "Between exercises", resetPlan: "Reset plan to default",
+    runnerTitle: "WORKOUT", restSet: "Rest (between sets)", restEx: "Rest", nextUp: "Next up:",
+    pause: "Pause", resume: "Resume", skip: "Skip →", doneBtn: "Done ✓", skipRest: "Skip rest →",
+    exOf: (a,b) => `Exercise ${a} / ${b}`, setOf: (a,b) => `Set ${a} / ${b}`,
+    quit: "Quit", finishTitle: "Done!", totalTime: "Total time", exercisesDone: "Exercises completed",
+    again: "Back to home", emptyPlan: "Your plan is empty. Add exercises in the editor!",
+    confirmReset: "Reset to the default plan? Your current changes will be lost.",
+  }
+};
+
+let DB = {};        // exercise id -> exercise object
+let DB_ORDER = [];  // ordered list of exercise objects
+let S = null;       // app state
+let screen = "home";
+let editingId = null; // exercise id being configured
+
+/* ---------- State persistence ---------- */
+function defaultState() {
+  return {
+    lang: "HU",
+    soundsOn: true,
+    keepAwake: true,
+    restSet: 45,
+    restEx: 60,
+    plan: null, // built after DB loads
+  };
+}
+function buildDefaultPlan() {
+  return DEFAULT_PLAN_IDS.filter(id => DB[id]).map(id => makePlanItem(id));
+}
+function makePlanItem(id) {
+  const ex = DB[id];
+  const sets = [];
+  const n = ex.defaultSets || 1;
+  for (let i = 0; i < n; i++) {
+    if (ex.type === "timed") sets.push({ duration: ex.defaultDuration });
+    else sets.push({ reps: ex.defaultReps });
+  }
+  return { exerciseId: id, sets, restAfter: null /* null = use default */ };
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) { S = JSON.parse(raw); }
+  } catch (e) {}
+  if (!S) S = defaultState();
+  // fill defaults for missing keys
+  const d = defaultState();
+  for (const k in d) if (S[k] === undefined) S[k] = d[k];
+  if (!S.plan) S.plan = buildDefaultPlan();
+  saveState();
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) {}
+}
+function t(key, ...args) {
+  const v = I18N[S.lang][key];
+  return typeof v === "function" ? v(...args) : v;
+}
+
+/* ---------- Audio engine (Web Audio API) ---------- */
+let audioCtx = null;
+let buffers = {}; // name -> AudioBuffer
+const SOUND_NAMES = ["countdown_5","countdown_4","countdown_3","countdown_2","countdown_1","countdown_0","rest_start","workout_done"];
+
+async function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === "suspended") await audioCtx.resume();
+}
+async function loadBuffers() {
+  const lang = S.lang;
+  for (const n of SOUND_NAMES) {
+    const key = n + "_" + lang;
+    if (buffers[key]) continue;
+    try {
+      const res = await fetch(`sounds/${key}.mp3`);
+      const arr = await res.arrayBuffer();
+      buffers[key] = await audioCtx.decodeAudioData(arr);
+    } catch (e) { /* ignore missing */ }
+  }
+}
+function playSound(name) {
+  if (!S.soundsOn || !audioCtx) return;
+  const key = name + "_" + S.lang;
+  const buf = buffers[key];
+  if (!buf) return;
+  try {
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    src.connect(audioCtx.destination);
+    src.start(0);
+  } catch (e) {}
+}
+
+/* ---------- Wake Lock ---------- */
+let wakeLock = null;
+async function acquireWakeLock() {
+  if (!S.keepAwake) return;
+  try {
+    if ("wakeLock" in navigator) {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", () => {});
+    }
+  } catch (e) {}
+}
+async function releaseWakeLock() {
+  try { if (wakeLock) { await wakeLock.release(); wakeLock = null; } } catch (e) {}
+}
+document.addEventListener("visibilitychange", async () => {
+  if (document.visibilityState === "visible" && runner.active && S.keepAwake) {
+    await acquireWakeLock();
+  }
+});
+
+/* ============================================================
+   RENDERING
+   ============================================================ */
+const app = () => document.getElementById("app");
+
+function render() {
+  if (screen === "home") return renderHome();
+  if (screen === "editor") return renderEditor();
+  if (screen === "config") return renderConfig();
+  if (screen === "settings") return renderSettings();
+  if (screen === "runner") return renderRunner();
+  if (screen === "done") return renderDone();
+}
+
+function header(title, sub, rightBtn) {
+  return `<div class="header">
+    <div><h1>${title}</h1><p class="sub">${sub}</p></div>
+    ${rightBtn || ""}
+  </div>`;
+}
+
+/* ---------- Home ---------- */
+function renderHome() {
+  const planLen = S.plan.length;
+  app().innerHTML = `
+    ${header(t("appTitle"), t("appSub"))}
+    <div class="scroll">
+      <div class="home-hero">
+        <div class="icon">🏋️</div>
+        <div class="count">${t("planCount", planLen)}</div>
+      </div>
+      <button class="btn-primary big" style="margin-bottom:18px" onclick="startWorkout()">${t("start")} ▶</button>
+      <div class="menu-card" onclick="go('editor')">
+        <span class="m-icon">📝</span>
+        <div><div class="m-title">${t("editPlan")}</div><div class="m-desc">${t("editPlanDesc")}</div></div>
+        <span class="m-arrow">›</span>
+      </div>
+      <div class="menu-card" onclick="go('settings')">
+        <span class="m-icon">⚙️</span>
+        <div><div class="m-title">${t("settings")}</div><div class="m-desc">${t("settingsDesc")}</div></div>
+        <span class="m-arrow">›</span>
+      </div>
+    </div>`;
+}
+
+/* ---------- Editor ---------- */
+function planItemSummary(item) {
+  const ex = DB[item.exerciseId];
+  const isTimed = ex.type === "timed";
+  const vals = item.sets.map(s => isTimed ? s.duration + t("sec") : s.reps);
+  const allSame = vals.every(v => v === vals[0]);
+  const setsStr = allSame ? `${item.sets.length} ${t("sets")} × ${vals[0]}` : vals.join(" / ");
+  const side = ex.perSide ? " " + t("perSide") : "";
+  return setsStr + side;
+}
+function renderEditor() {
+  const planHTML = S.plan.map((item, i) => {
+    const ex = DB[item.exerciseId];
+    return `<div class="editor-item" data-idx="${i}">
+      <div class="handle" data-handle="${i}">⋮⋮</div>
+      <span class="e-icon">${ex.icon}</span>
+      <div class="e-body">
+        <div class="e-name">${ex.name[S.lang]}</div>
+        <div class="e-cfg">${planItemSummary(item)}</div>
+      </div>
+      <button class="e-edit" onclick="configExercise(${i})">⚙</button>
+      <button class="e-del" onclick="removeFromPlan(${i})">✕</button>
+    </div>`;
+  }).join("");
+
+  const inPlan = new Set(S.plan.map(p => p.exerciseId));
+  const poolHTML = DB_ORDER.filter(ex => !inPlan.has(ex.id) || true).map(ex => {
+    return `<div class="pool-item" onclick="addToPlan('${ex.id}')">
+      <span class="p-icon">${ex.icon}</span>
+      <div style="flex:1;min-width:0">
+        <div class="p-name">${ex.name[S.lang]}</div>
+        <div class="p-target">${ex.targetMuscles[S.lang]}</div>
+      </div>
+      <span class="p-add">+</span>
+    </div>`;
+  }).join("");
+
+  app().innerHTML = `
+    ${header(t("editorTitle"), t("editorSub"), `<button class="header-btn" onclick="go('home')">${t("done")}</button>`)}
+    <div class="scroll" id="editorScroll">
+      <div id="planList">${planHTML || `<div class="empty">${t("emptyPlan")}</div>`}</div>
+      <div class="add-bar"><div class="line"></div><span class="label">${t("poolTitle")}</span><div class="line"></div></div>
+      ${poolHTML}
+    </div>`;
+  setupDragReorder();
+}
+
+function addToPlan(id) {
+  S.plan.push(makePlanItem(id));
+  saveState();
+  const sc = document.getElementById("editorScroll");
+  const pos = sc ? sc.scrollTop : 0;
+  renderEditor();
+  const sc2 = document.getElementById("editorScroll");
+  if (sc2) sc2.scrollTop = pos;
+}
+function removeFromPlan(idx) {
+  S.plan.splice(idx, 1);
+  saveState();
+  const sc = document.getElementById("editorScroll");
+  const pos = sc ? sc.scrollTop : 0;
+  renderEditor();
+  const sc2 = document.getElementById("editorScroll");
+  if (sc2) sc2.scrollTop = pos;
+}
+
+/* ---------- Drag-and-drop reorder (pointer based, touch friendly) ---------- */
+function setupDragReorder() {
+  const list = document.getElementById("planList");
+  if (!list) return;
+  let dragEl = null, startY = 0, startIdx = 0, placeholderH = 0;
+  let items = [];
+
+  list.querySelectorAll(".handle").forEach(handle => {
+    handle.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      dragEl = handle.closest(".editor-item");
+      if (!dragEl) return;
+      startIdx = parseInt(dragEl.dataset.idx);
+      startY = e.clientY;
+      placeholderH = dragEl.offsetHeight;
+      dragEl.classList.add("dragging");
+      dragEl.setPointerCapture(e.pointerId);
+      items = Array.from(list.querySelectorAll(".editor-item"));
+      document.addEventListener("pointermove", onMove);
+      document.addEventListener("pointerup", onUp);
+    });
+  });
+
+  function onMove(e) {
+    if (!dragEl) return;
+    const dy = e.clientY - startY;
+    dragEl.style.transform = `translateY(${dy}px)`;
+    const dragRect = dragEl.getBoundingClientRect();
+    const dragMid = dragRect.top + dragRect.height / 2;
+    items.forEach(it => {
+      if (it === dragEl) return;
+      const r = it.getBoundingClientRect();
+      const mid = r.top + r.height / 2;
+      if (dragMid > mid && it.compareDocumentPosition(dragEl) & Node.DOCUMENT_POSITION_PRECEDING) {
+        it.parentNode.insertBefore(dragEl, it.nextSibling);
+      } else if (dragMid < mid && it.compareDocumentPosition(dragEl) & Node.DOCUMENT_POSITION_FOLLOWING) {
+        it.parentNode.insertBefore(dragEl, it);
+      }
+    });
+  }
+  function onUp(e) {
+    if (!dragEl) return;
+    document.removeEventListener("pointermove", onMove);
+    document.removeEventListener("pointerup", onUp);
+    dragEl.classList.remove("dragging");
+    dragEl.style.transform = "";
+    // compute new order
+    const newOrder = Array.from(list.querySelectorAll(".editor-item")).map(it => parseInt(it.dataset.idx));
+    const newPlan = newOrder.map(i => S.plan[i]);
+    S.plan = newPlan;
+    saveState();
+    dragEl = null;
+    const sc = document.getElementById("editorScroll");
+    const pos = sc ? sc.scrollTop : 0;
+    renderEditor();
+    const sc2 = document.getElementById("editorScroll");
+    if (sc2) sc2.scrollTop = pos;
+  }
+}
+
+/* ---------- Config (per-exercise) ---------- */
+function configExercise(idx) {
+  editingId = idx;
+  go("config");
+}
+function renderConfig() {
+  const item = S.plan[editingId];
+  const ex = DB[item.exerciseId];
+  const isTimed = ex.type === "timed";
+
+  const setRows = item.sets.map((s, i) => {
+    const val = isTimed ? s.duration : s.reps;
+    const unit = isTimed ? t("sec") : t("rep");
+    return `<div class="set-row">
+      <span class="set-label">${t("setLabel", i+1)}</span>
+      <div class="stepper">
+        <button onclick="adjustSet(${i}, -${isTimed ? 5 : 1})">−</button>
+        <span class="val">${val}<span class="unit">${unit}</span></span>
+        <button onclick="adjustSet(${i}, ${isTimed ? 5 : 1})">+</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  const restVal = item.restAfter === null ? (isLastExercise(editingId) ? 0 : S.restEx) : item.restAfter;
+  const restIsDefault = item.restAfter === null;
+
+  app().innerHTML = `
+    ${header(t("cfgTitle"), ex.name[S.lang], `<button class="header-btn" onclick="go('editor')">${t("done")}</button>`)}
+    <div class="scroll">
+      <div class="cfg-section">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+          <span style="font-size:34px">${ex.icon}</span>
+          <div><div style="font-size:16px;font-weight:700">${ex.name[S.lang]}</div></div>
+        </div>
+        <div class="cfg-target">💪 ${ex.targetMuscles[S.lang]}</div>
+        <div class="cfg-desc">${ex.description[S.lang]}</div>
+        <div class="cfg-tip">💡 ${ex.tips[S.lang]}</div>
+      </div>
+
+      <div class="cfg-section">
+        <div class="cfg-title">${t("cfgSets")}</div>
+        ${setRows}
+        <div class="set-controls">
+          ${item.sets.length < 8 ? `<button class="pill-btn green" onclick="addSet()">${t("addSet")}</button>` : ""}
+          ${item.sets.length > 1 ? `<button class="pill-btn" onclick="removeSet()">${t("removeSet")}</button>` : ""}
+        </div>
+      </div>
+
+      <div class="cfg-section">
+        <div class="cfg-title">${t("cfgRest")}</div>
+        <div class="set-row">
+          <span class="set-label">${t("restAfter")}</span>
+          <div class="stepper">
+            <button onclick="adjustRest(-5)">−</button>
+            <span class="val">${restVal}<span class="unit">${t("sec")}</span></span>
+            <button onclick="adjustRest(5)">+</button>
+          </div>
+          ${!restIsDefault ? `<button class="pill-btn" onclick="resetRest()">${t("useDefault")}</button>` : `<span style="font-size:11px;color:var(--muted2)">(${t("useDefault")})</span>`}
+        </div>
+      </div>
+    </div>`;
+}
+function isLastExercise(idx) { return idx === S.plan.length - 1; }
+function adjustSet(setIdx, delta) {
+  const item = S.plan[editingId];
+  const ex = DB[item.exerciseId];
+  const s = item.sets[setIdx];
+  if (ex.type === "timed") {
+    s.duration = Math.max(5, Math.min(600, s.duration + delta));
+  } else {
+    s.reps = Math.max(1, Math.min(100, s.reps + delta));
+  }
+  saveState();
+  const sc = document.querySelector(".scroll"); const pos = sc ? sc.scrollTop : 0;
+  renderConfig();
+  const sc2 = document.querySelector(".scroll"); if (sc2) sc2.scrollTop = pos;
+}
+function addSet() {
+  const item = S.plan[editingId];
+  const ex = DB[item.exerciseId];
+  const last = item.sets[item.sets.length - 1];
+  item.sets.push(ex.type === "timed" ? { duration: last.duration } : { reps: last.reps });
+  saveState(); renderConfig();
+}
+function removeSet() {
+  const item = S.plan[editingId];
+  if (item.sets.length > 1) item.sets.pop();
+  saveState(); renderConfig();
+}
+function adjustRest(delta) {
+  const item = S.plan[editingId];
+  const cur = item.restAfter === null ? (isLastExercise(editingId) ? 0 : S.restEx) : item.restAfter;
+  item.restAfter = Math.max(0, Math.min(300, cur + delta));
+  saveState();
+  const sc = document.querySelector(".scroll"); const pos = sc ? sc.scrollTop : 0;
+  renderConfig();
+  const sc2 = document.querySelector(".scroll"); if (sc2) sc2.scrollTop = pos;
+}
+function resetRest() { S.plan[editingId].restAfter = null; saveState(); renderConfig(); }
+
+/* ---------- Settings ---------- */
+function renderSettings() {
+  app().innerHTML = `
+    ${header(t("settingsTitle"), "", `<button class="header-btn" onclick="go('home')">${t("done")}</button>`)}
+    <div class="scroll">
+      <div class="setting-row">
+        <div><div class="s-label">${t("language")}</div></div>
+        <div class="lang-switch">
+          <button class="lang-btn ${S.lang==='HU'?'active':''}" onclick="setLang('HU')">HU</button>
+          <button class="lang-btn ${S.lang==='EN'?'active':''}" onclick="setLang('EN')">EN</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div><div class="s-label">${t("sounds")}</div><div class="s-sub">${t("soundsSub")}</div></div>
+        <div class="toggle ${S.soundsOn?'on':''}" onclick="toggle('soundsOn')"><div class="knob"></div></div>
+      </div>
+      <div class="setting-row">
+        <div><div class="s-label">${t("keepAwake")}</div><div class="s-sub">${t("keepAwakeSub")}</div></div>
+        <div class="toggle ${S.keepAwake?'on':''}" onclick="toggle('keepAwake')"><div class="knob"></div></div>
+      </div>
+      <div class="setting-row" style="flex-direction:column;align-items:stretch;gap:12px">
+        <div class="s-label">${t("restDefaults")}</div>
+        <div class="set-row" style="margin:0">
+          <span class="set-label" style="width:auto;flex:1">${t("restBetweenSets")}</span>
+          <div class="stepper">
+            <button onclick="adjustDefaultRest('restSet',-5)">−</button>
+            <span class="val">${S.restSet}<span class="unit">${t("sec")}</span></span>
+            <button onclick="adjustDefaultRest('restSet',5)">+</button>
+          </div>
+        </div>
+        <div class="set-row" style="margin:0">
+          <span class="set-label" style="width:auto;flex:1">${t("restBetweenEx")}</span>
+          <div class="stepper">
+            <button onclick="adjustDefaultRest('restEx',-5)">−</button>
+            <span class="val">${S.restEx}<span class="unit">${t("sec")}</span></span>
+            <button onclick="adjustDefaultRest('restEx',5)">+</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn-secondary" style="width:100%;margin-top:8px" onclick="resetPlan()">${t("resetPlan")}</button>
+    </div>`;
+}
+function setLang(l) { S.lang = l; document.documentElement.lang = l.toLowerCase(); buffers = {}; saveState(); renderSettings(); }
+function toggle(key) { S[key] = !S[key]; saveState(); renderSettings(); }
+function adjustDefaultRest(key, delta) { S[key] = Math.max(0, Math.min(300, S[key] + delta)); saveState(); renderSettings(); }
+function resetPlan() {
+  if (confirm(t("confirmReset"))) { S.plan = buildDefaultPlan(); saveState(); go("home"); }
+}
+
+/* ============================================================
+   WORKOUT RUNNER
+   ============================================================ */
+let runner = {
+  active: false,
+  steps: [],      // flattened: {type:'exercise'|'rest', exId, setIdx, setCount, value(reps/dur), timed, restKind}
+  idx: 0,
+  remaining: 0,   // seconds remaining for timed step
+  running: false,
+  tickInterval: null,
+  clockInterval: null,
+  elapsed: 0,
+  lastBeepSec: -1,
+  exerciseCount: 0,
+};
+
+function buildSteps() {
+  const steps = [];
+  let exCounter = 0;
+  S.plan.forEach((item, pIdx) => {
+    const ex = DB[item.exerciseId];
+    exCounter++;
+    item.sets.forEach((set, sIdx) => {
+      steps.push({
+        kind: "exercise",
+        exId: item.exerciseId,
+        exNumber: exCounter,
+        setIdx: sIdx,
+        setCount: item.sets.length,
+        timed: ex.type === "timed",
+        value: ex.type === "timed" ? set.duration : set.reps,
+      });
+      // rest between sets (not after last set)
+      if (sIdx < item.sets.length - 1 && S.restSet > 0) {
+        steps.push({ kind: "rest", restKind: "set", value: S.restSet });
+      }
+    });
+    // rest after exercise (not after last exercise)
+    if (pIdx < S.plan.length - 1) {
+      const r = item.restAfter === null ? S.restEx : item.restAfter;
+      if (r > 0) steps.push({ kind: "rest", restKind: "ex", value: r, nextExId: S.plan[pIdx+1].exerciseId });
+    }
+  });
+  return steps;
+}
+
+async function startWorkout() {
+  if (S.plan.length === 0) { go("editor"); return; }
+  await initAudio();
+  await loadBuffers();
+  await acquireWakeLock();
+  runner.steps = buildSteps();
+  runner.exerciseCount = S.plan.length;
+  runner.idx = 0;
+  runner.running = true;
+  runner.active = true;
+  runner.elapsed = 0;
+  startClock();
+  enterStep();
+  screen = "runner";
+  renderRunner();
+}
+
+function startClock() {
+  if (runner.clockInterval) clearInterval(runner.clockInterval);
+  runner.clockInterval = setInterval(() => {
+    if (runner.running) { runner.elapsed++; updateClock(); }
+  }, 1000);
+}
+
+function enterStep() {
+  const step = runner.steps[runner.idx];
+  runner.lastBeepSec = -1;
+  if (!step) { finishWorkout(); return; }
+  if (step.kind === "rest") {
+    playSound("rest_start");
+    runner.remaining = step.value;
+    startTick();
+  } else {
+    if (step.timed) {
+      runner.remaining = step.value;
+      startTick();
+    } else {
+      runner.remaining = 0;
+      stopTick();
+    }
+  }
+}
+
+function startTick() {
+  stopTick();
+  runner.tickInterval = setInterval(() => {
+    if (!runner.running) return;
+    runner.remaining--;
+    // countdown beeps: play when remaining hits 5,4,3,2,1
+    if (runner.remaining >= 1 && runner.remaining <= 5 && runner.remaining !== runner.lastBeepSec) {
+      runner.lastBeepSec = runner.remaining;
+      playSound("countdown_" + runner.remaining);
+    }
+    if (runner.remaining <= 0) {
+      stopTick();
+      playSound("countdown_0");
+      setTimeout(() => advanceStep(), 250);
+      return;
+    }
+    updateRunnerTimer();
+  }, 1000);
+}
+function stopTick() { if (runner.tickInterval) { clearInterval(runner.tickInterval); runner.tickInterval = null; } }
+
+function advanceStep() {
+  runner.idx++;
+  if (runner.idx >= runner.steps.length) { finishWorkout(); return; }
+  enterStep();
+  renderRunner();
+}
+function manualNext() {
+  stopTick();
+  advanceStep();
+}
+function togglePause() {
+  runner.running = !runner.running;
+  updateRunnerControls();
+}
+function quitWorkout() {
+  stopTick();
+  if (runner.clockInterval) clearInterval(runner.clockInterval);
+  runner.active = false; runner.running = false;
+  releaseWakeLock();
+  go("home");
+}
+
+function finishWorkout() {
+  stopTick();
+  if (runner.clockInterval) clearInterval(runner.clockInterval);
+  runner.running = false; runner.active = false;
+  playSound("workout_done");
+  releaseWakeLock();
+  screen = "done";
+  renderDone();
+}
+
+function fmtTime(s) {
+  const m = Math.floor(s/60), sec = s%60;
+  return m + ":" + String(sec).padStart(2,"0");
+}
+function svgRing(seconds, total, size) {
+  const r = (size-12)/2, c = 2*Math.PI*r;
+  const p = total>0 ? (seconds/total)*c : 0;
+  const col = (seconds<=5 && total>0 && seconds>0) ? "var(--red)" : "var(--green)";
+  return `<svg width="${size}" height="${size}" style="transform:rotate(-90deg)">
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--panel2)" stroke-width="6"/>
+    <circle id="ringFg" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="6"
+      stroke-dasharray="${c}" stroke-dashoffset="${c-p}" stroke-linecap="round"
+      style="transition:stroke-dashoffset 0.4s linear, stroke 0.3s"/>
+  </svg>`;
+}
+
+function renderRunner() {
+  const step = runner.steps[runner.idx];
+  if (!step) return;
+
+  // progress segments = one per plan exercise
+  const segs = [];
+  for (let i = 0; i < runner.exerciseCount; i++) {
+    let cls = "progress-seg";
+    const curExNum = step.kind === "exercise" ? step.exNumber : findCurrentExNumber();
+    if (i+1 < curExNum) cls += " done";
+    else if (i+1 === curExNum) cls += " current";
+    segs.push(`<div class="${cls}"></div>`);
+  }
+
+  let mainHTML = "";
+  if (step.kind === "rest") {
+    const label = step.restKind === "set" ? t("restSet") : t("restEx");
+    let nextHTML = "";
+    if (step.restKind === "ex" && step.nextExId) {
+      nextHTML = `<div class="next-up">${t("nextUp")} ${DB[step.nextExId].icon} ${DB[step.nextExId].name[S.lang]}</div>`;
+    }
+    mainHTML = `
+      <div class="timer-wrap">${svgRing(runner.remaining, step.value, 150)}<div class="tval" id="tval">${runner.remaining}</div></div>
+      <div class="rest-label">${label}</div>
+      ${nextHTML}
+      <div class="runner-controls">
+        <button class="btn-secondary" id="pauseBtn" onclick="togglePause()">${runner.running?'⏸ '+t("pause"):'▶ '+t("resume")}</button>
+        <button class="btn-primary" onclick="manualNext()">${t("skipRest")}</button>
+      </div>`;
+  } else {
+    const ex = DB[step.exId];
+    const setInfo = step.setCount > 1 ? t("setOf", step.setIdx+1, step.setCount) : "";
+    let timerHTML = "";
+    if (step.timed) {
+      timerHTML = `<div class="timer-wrap">${svgRing(runner.remaining, step.value, 140)}<div class="tval" id="tval">${fmtTime(runner.remaining)}</div></div>`;
+    } else {
+      const side = ex.perSide ? " " + t("perSide") : "";
+      timerHTML = `<div class="rep-badge">${step.value}${side} ${t("rep")}</div>`;
+    }
+    const nextBtn = step.timed
+      ? `<button class="btn-primary" onclick="manualNext()">${t("skip")}</button>`
+      : `<button class="btn-primary" onclick="manualNext()">${t("doneBtn")}</button>`;
+    mainHTML = `
+      <div class="ph-icon">${ex.icon}</div>
+      <h2>${ex.name[S.lang]}</h2>
+      <div class="setinfo">${setInfo}</div>
+      ${timerHTML}
+      <div class="target">💪 ${ex.targetMuscles[S.lang]}</div>
+      <div class="desc">${ex.description[S.lang]}</div>
+      <div class="tip">💡 ${ex.tips[S.lang]}</div>
+      <div class="runner-controls">
+        <button class="btn-secondary" id="pauseBtn" onclick="togglePause()">${runner.running?'⏸ '+t("pause"):'▶ '+t("resume")}</button>
+        ${nextBtn}
+      </div>`;
+  }
+
+  const curExNum = step.kind === "exercise" ? step.exNumber : findCurrentExNumber();
+  app().innerHTML = `
+    <div class="runner">
+      ${header(t("runnerTitle"), "", `<button class="header-btn" onclick="quitWorkout()">${t("quit")}</button>`)}
+      <div class="progress-bar">${segs.join("")}</div>
+      <div class="progress-info">${t("exOf", curExNum, runner.exerciseCount)}</div>
+      <div class="runner-main">${mainHTML}</div>
+      <div class="runner-foot">
+        <button class="btn-ghost" onclick="quitWorkout()">✕ ${t("quit")}</button>
+        <span class="clock" id="clock">${fmtTime(runner.elapsed)}</span>
+      </div>
+    </div>`;
+}
+function findCurrentExNumber() {
+  // for rest steps, find the exercise number we are between
+  for (let i = runner.idx; i >= 0; i--) {
+    if (runner.steps[i].kind === "exercise") return runner.steps[i].exNumber;
+  }
+  return 1;
+}
+
+/* lightweight per-second DOM updates (no full re-render → no scroll reset) */
+function updateRunnerTimer() {
+  const step = runner.steps[runner.idx];
+  if (!step) return;
+  const tval = document.getElementById("tval");
+  if (tval) {
+    tval.textContent = step.kind === "rest" ? runner.remaining : (step.timed ? fmtTime(runner.remaining) : tval.textContent);
+    if (runner.remaining <= 5 && runner.remaining > 0) tval.classList.add("warn"); else tval.classList.remove("warn");
+  }
+  const ring = document.getElementById("ringFg");
+  if (ring) {
+    const size = step.kind === "rest" ? 150 : 140;
+    const r = (size-12)/2, c = 2*Math.PI*r;
+    const p = (runner.remaining/step.value)*c;
+    ring.style.strokeDashoffset = (c - p);
+    ring.setAttribute("stroke", (runner.remaining<=5 && runner.remaining>0) ? "var(--red)" : "var(--green)");
+  }
+}
+function updateRunnerControls() {
+  const b = document.getElementById("pauseBtn");
+  if (b) b.innerHTML = runner.running ? '⏸ '+t("pause") : '▶ '+t("resume");
+}
+function updateClock() { const c = document.getElementById("clock"); if (c) c.textContent = fmtTime(runner.elapsed); }
+
+/* ---------- Done ---------- */
+function renderDone() {
+  app().innerHTML = `
+    <div class="done-screen">
+      <div class="bigicon">💪</div>
+      <h1>${t("finishTitle")}</h1>
+      <div class="stats">
+        <div class="stat">${t("totalTime")}: ${fmtTime(runner.elapsed)}</div>
+        <div class="stat">${t("exercisesDone")}: ${runner.exerciseCount}</div>
+      </div>
+      <button class="btn-primary" onclick="go('home')">${t("again")}</button>
+    </div>`;
+}
+
+/* ---------- Navigation ---------- */
+function go(s) { screen = s; render(); }
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+async function boot() {
+  try {
+    const res = await fetch("data/exercises.json");
+    const data = await res.json();
+    DB_ORDER = data.exercises;
+    DB = {};
+    DB_ORDER.forEach(ex => DB[ex.id] = ex);
+  } catch (e) {
+    app().innerHTML = `<div class="empty">Hiba: nem sikerült betölteni a gyakorlatokat (data/exercises.json).</div>`;
+    return;
+  }
+  loadState();
+  document.documentElement.lang = S.lang.toLowerCase();
+  render();
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+}
+boot();
+</script>
+</body>
+</html>
