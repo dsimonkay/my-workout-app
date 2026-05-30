@@ -1,0 +1,302 @@
+{
+  "exercises": [
+    {
+      "id": "warmup",
+      "icon": "🔥",
+      "type": "timed",
+      "defaultDuration": 180,
+      "defaultSets": 1,
+      "category": "warmup",
+      "name": { "HU": "Bemelegítés", "EN": "Warm-up" },
+      "targetMuscles": { "HU": "Teljes test, keringés", "EN": "Full body, circulation" },
+      "description": {
+        "HU": "Helyben járás térdemeléssel (1 perc) → csípőkörözés mindkét irányba (30 mp) → karlendítés előre-hátra (30 mp) → törzshajlítás oldalra (30 mp) → lábszáremelés hátra, fenékhez húzva (30 mp).",
+        "EN": "Marching with high knees (1 min) → hip circles both directions (30s) → arm swings front-back (30s) → side torso bends (30s) → heel-to-glute kicks (30s)."
+      },
+      "tips": {
+        "HU": "Cél: átmozgatni a testet, megemelni a pulzust. Semmi erőltetés.",
+        "EN": "Goal: get the body moving and raise the heart rate. No straining."
+      }
+    },
+    {
+      "id": "plank",
+      "icon": "🧱",
+      "type": "timed",
+      "defaultDuration": 45,
+      "defaultSets": 3,
+      "category": "core",
+      "name": { "HU": "Plank (Támasztéktartás)", "EN": "Plank" },
+      "targetMuscles": { "HU": "Egyenes és haránt hasizom, mély törzsizmok", "EN": "Rectus & transverse abdominis, deep core" },
+      "description": {
+        "HU": "Alkartámaszban, könyök a váll alatt, test egyenes vonal a fejtől a sarkig. Csípő nem lóg le, nem emelkedik. Has és fenék feszítve.",
+        "EN": "Forearm plank, elbows under shoulders, body in a straight line from head to heels. Hips don't sag or rise. Core and glutes engaged."
+      },
+      "tips": {
+        "HU": "Ha 45 mp túl sok, kezdd 30-cal. Ha könnyű: emeld fel váltakozva az egyik lábad 5 mp-re.",
+        "EN": "If 45s is too much, start with 30. If easy: alternate lifting one foot for 5s."
+      }
+    },
+    {
+      "id": "deadbug",
+      "icon": "🪲",
+      "type": "reps",
+      "defaultReps": 10,
+      "defaultSets": 3,
+      "perSide": true,
+      "category": "core",
+      "name": { "HU": "Dead Bug", "EN": "Dead Bug" },
+      "targetMuscles": { "HU": "Mély hasizom, törzsstabilizátorok", "EN": "Deep abdominals, core stabilizers" },
+      "description": {
+        "HU": "Hanyatt fekve, karok az ég felé, térdek 90°-ban felhúzva. Lassan nyújtsd ki az egyik kart hátra és az ellentétes lábat előre – anélkül, hogy a hátad elválna a talajtól. Vissza, majd másik oldal.",
+        "EN": "Lie on your back, arms toward the ceiling, knees bent 90°. Slowly extend one arm overhead and the opposite leg forward — without letting your back lift off the floor. Return, then switch sides."
+      },
+      "tips": {
+        "HU": "A lényeg: a derekad végig a padlóhoz nyomódik. Ha elválik, kisebb mozdulatokkal dolgozz. Lassú = jó.",
+        "EN": "Key point: lower back stays pressed to the floor. If it lifts, use smaller movements. Slow = good."
+      }
+    },
+    {
+      "id": "glutebridge",
+      "icon": "🍑",
+      "type": "reps",
+      "defaultReps": 10,
+      "defaultSets": 3,
+      "perSide": true,
+      "category": "hips",
+      "name": { "HU": "Egylábon Glutebridge", "EN": "Single-leg Glute Bridge" },
+      "targetMuscles": { "HU": "Nagy farizom, combhajlító, csípőfeszítők", "EN": "Gluteus maximus, hamstrings, hip extensors" },
+      "description": {
+        "HU": "Hanyatt fekve, egyik láb talpa a földön (térd behajlítva), másik láb kinyújtva a levegőben. Csípőt felnyomni, fent 2 mp tartás, lassan vissza. Ismétlés egy lábon, aztán csere.",
+        "EN": "Lie on your back, one foot flat on the floor (knee bent), the other leg extended in the air. Drive hips up, hold 2s at the top, lower slowly. Reps on one leg, then switch."
+      },
+      "tips": {
+        "HU": "Fent a fenék keményre feszítve! Ha túl nehéz egy lábon: kezdd két lábon (sima glutebridge).",
+        "EN": "Squeeze the glute hard at the top! If single-leg is too hard, start with both legs (standard glute bridge)."
+      }
+    },
+    {
+      "id": "pushup",
+      "icon": "💪",
+      "type": "reps",
+      "defaultReps": 12,
+      "defaultSets": 3,
+      "perSide": false,
+      "category": "upper",
+      "name": { "HU": "Fekvőtámasz", "EN": "Push-up" },
+      "targetMuscles": { "HU": "Mellizom, tricepsz, elülső váll", "EN": "Chest, triceps, front deltoids" },
+      "description": {
+        "HU": "Kéz vállszélességben, ujjak előre. Törzs feszes (mint a planknál). Mell a padló felé, könyök kb. 45°-ban kifelé, felnyomás.",
+        "EN": "Hands shoulder-width, fingers forward. Core tight (like a plank). Chest toward the floor, elbows about 45° out, push back up."
+      },
+      "tips": {
+        "HU": "Ha a földön nem megy tisztán: csináld a kanapé vagy egy szék szélére támaszkodva (emelt fekvőtámasz). A forma fontosabb a számnál.",
+        "EN": "If floor reps aren't clean: do them with hands on a couch or chair (incline push-up). Form matters more than the count."
+      }
+    },
+    {
+      "id": "bulgariansplit",
+      "icon": "🦵",
+      "type": "reps",
+      "defaultReps": 8,
+      "defaultSets": 3,
+      "perSide": true,
+      "category": "legs",
+      "name": { "HU": "Bolgár Split Squat", "EN": "Bulgarian Split Squat" },
+      "targetMuscles": { "HU": "Négyfejű combizom, farizom, combhajlító", "EN": "Quadriceps, glutes, hamstrings" },
+      "description": {
+        "HU": "Hátsó lábfej a kanapén/széken. Első láb kb. egy nagy lépésre előtte. Egyenesen lefelé süllyedsz, amíg az első combod párhuzamos a padlóval, aztán felnyomás. Ismétlés egy lábon, csere.",
+        "EN": "Back foot on a couch/chair. Front foot about a big step ahead. Descend straight down until the front thigh is parallel to the floor, then push up. Reps on one leg, then switch."
+      },
+      "tips": {
+        "HU": "A térd ne lógjon a lábujjak elé. Bizonytalan egyensúly: fogd meg az ajtófélfát. Lassú le (3 mp), gyors fel – ettől nehezebb súly nélkül is.",
+        "EN": "Don't let the knee drift past the toes. Unsteady? Hold a door frame. Slow down (3s), fast up — makes it harder even without weights."
+      }
+    },
+    {
+      "id": "superman",
+      "icon": "🦸",
+      "type": "timed",
+      "defaultDuration": 30,
+      "defaultSets": 3,
+      "category": "back",
+      "name": { "HU": "Superman-tartás", "EN": "Superman Hold" },
+      "targetMuscles": { "HU": "Hátfeszítők, farizom, hátsó váll", "EN": "Erector spinae, glutes, rear deltoids" },
+      "description": {
+        "HU": "Hason fekve, karok kinyújtva előre. Egyszerre emeld fel a karjaidat és a lábaidat a padlóról. Tartsd – érezd a hátizmokat dolgozni.",
+        "EN": "Lie face down, arms extended forward. Lift your arms and legs off the floor at the same time. Hold — feel the back muscles working."
+      },
+      "tips": {
+        "HU": "Ha nehéz: emeld csak a karokat VAGY csak a lábakat. A fejed a gerinc vonalában, ne nézz fel.",
+        "EN": "If hard: lift only the arms OR only the legs. Keep your head in line with your spine, don't look up."
+      }
+    },
+    {
+      "id": "sideplank",
+      "icon": "📐",
+      "type": "timed",
+      "defaultDuration": 30,
+      "defaultSets": 3,
+      "perSide": true,
+      "category": "core",
+      "name": { "HU": "Oldalsó Plank", "EN": "Side Plank" },
+      "targetMuscles": { "HU": "Ferde hasizom, csípő-oldalsó stabilizátorok", "EN": "Obliques, lateral hip stabilizers" },
+      "description": {
+        "HU": "Oldalt fekve, alkar a váll alatt. Emeld fel a csípőd, hogy a tested egyenes vonal legyen. Tartsd, majd csere a másik oldalra.",
+        "EN": "Lie on your side, forearm under the shoulder. Lift your hips so the body forms a straight line. Hold, then switch sides."
+      },
+      "tips": {
+        "HU": "Ha nehéz: hajlítsd be az alsó térded és arra támaszkodj. Csípő ne essen le.",
+        "EN": "If hard: bend your bottom knee and rest on it. Don't let the hips drop."
+      }
+    },
+    {
+      "id": "mountainclimber",
+      "icon": "⛰️",
+      "type": "reps",
+      "defaultReps": 20,
+      "defaultSets": 3,
+      "perSide": false,
+      "category": "core",
+      "name": { "HU": "Mountain Climber", "EN": "Mountain Climber" },
+      "targetMuscles": { "HU": "Hasizom, csípőhajlító, váll + keringés", "EN": "Abs, hip flexors, shoulders + cardio" },
+      "description": {
+        "HU": "Fekvőtámasz-alaphelyzet, törzs feszes. Húzd be felváltva a térdeidet a mellkasod felé, futó mozdulattal. Egy ismétlés = mindkét láb egyszer.",
+        "EN": "Push-up start position, core tight. Alternately drive your knees toward your chest in a running motion. One rep = both legs once."
+      },
+      "tips": {
+        "HU": "A csípőd maradjon alacsonyan, ne ugráljon fel-le. Tempó a te döntésed – lassan is hatékony.",
+        "EN": "Keep hips low, don't let them bounce up and down. Pace is your call — slow is effective too."
+      }
+    },
+    {
+      "id": "clamshell",
+      "icon": "🐚",
+      "type": "reps",
+      "defaultReps": 15,
+      "defaultSets": 3,
+      "perSide": true,
+      "category": "hips",
+      "name": { "HU": "Clamshell (Kagyló)", "EN": "Clamshell" },
+      "targetMuscles": { "HU": "Középső farizom (gluteus medius)", "EN": "Gluteus medius" },
+      "description": {
+        "HU": "Oldalt fekve, térdek behajlítva egymáson, sarkak összeérnek. Nyisd szét a felső térded, mint egy kagylót, a sarkak végig összeérnek. Lassan vissza.",
+        "EN": "Lie on your side, knees bent and stacked, heels together. Open the top knee like a clam, keeping the heels touching. Lower slowly."
+      },
+      "tips": {
+        "HU": "A medencéd ne forduljon hátra – csak a térd mozogjon. Kicsi, de érezhető a fenék oldalán.",
+        "EN": "Don't let your pelvis rotate back — only the knee moves. Small move, but you'll feel it on the side of the glute."
+      }
+    },
+    {
+      "id": "wallsit",
+      "icon": "🧱",
+      "type": "timed",
+      "defaultDuration": 45,
+      "defaultSets": 3,
+      "category": "legs",
+      "name": { "HU": "Falfék (Wall Sit)", "EN": "Wall Sit" },
+      "targetMuscles": { "HU": "Négyfejű combizom (izometriás)", "EN": "Quadriceps (isometric)" },
+      "description": {
+        "HU": "Háttal a falnak, csússz le, amíg a combod párhuzamos a padlóval (mintha láthatatlan széken ülnél). Térd 90°, háta a falon. Tartsd.",
+        "EN": "Back against the wall, slide down until your thighs are parallel to the floor (as if sitting on an invisible chair). Knees at 90°, back on the wall. Hold."
+      },
+      "tips": {
+        "HU": "Térd a boka fölött legyen, ne előrébb. Ha túl nehéz: ne menj le teljesen 90°-ig.",
+        "EN": "Knees over ankles, not further forward. If too hard: don't go all the way to 90°."
+      }
+    },
+    {
+      "id": "tricepdip",
+      "icon": "🪑",
+      "type": "reps",
+      "defaultReps": 12,
+      "defaultSets": 3,
+      "perSide": false,
+      "category": "upper",
+      "name": { "HU": "Tricepsz Dip (széken)", "EN": "Tricep Dip (on chair)" },
+      "targetMuscles": { "HU": "Tricepsz, elülső váll", "EN": "Triceps, front deltoids" },
+      "description": {
+        "HU": "Ülj egy stabil szék szélére, tenyerek a szék szélén a csípőd mellett. Csússz le a székről, könyökhajlítással engedd le a tested, majd nyomd fel.",
+        "EN": "Sit on the edge of a sturdy chair, palms on the edge beside your hips. Slide off, lower your body by bending the elbows, then press back up."
+      },
+      "tips": {
+        "HU": "A könyök hátrafelé hajoljon, ne kifelé. Könnyítés: térdek behajlítva, közelebb a testhez.",
+        "EN": "Elbows bend backward, not outward. Easier: bend knees and keep feet close to the body."
+      }
+    },
+    {
+      "id": "pikepushup",
+      "icon": "🔺",
+      "type": "reps",
+      "defaultReps": 8,
+      "defaultSets": 3,
+      "perSide": false,
+      "category": "upper",
+      "name": { "HU": "Pike Fekvőtámasz", "EN": "Pike Push-up" },
+      "targetMuscles": { "HU": "Váll (deltaizom), tricepsz, felső mell", "EN": "Shoulders (deltoids), triceps, upper chest" },
+      "description": {
+        "HU": "Fekvőtámaszból emeld fel a csípőd, hogy fordított V alakot vegyél fel (popsi a magasban). Hajlítsd a könyököd, fejed a padló felé, majd nyomd fel.",
+        "EN": "From a push-up, lift your hips into an inverted V (butt high). Bend the elbows, lower your head toward the floor, then press up."
+      },
+      "tips": {
+        "HU": "Minél függőlegesebb a törzsed, annál nehezebb. Ez a vállnyomás súly nélküli verziója.",
+        "EN": "The more vertical your torso, the harder it gets. This is the bodyweight version of an overhead press."
+      }
+    },
+    {
+      "id": "lunge",
+      "icon": "🚶",
+      "type": "reps",
+      "defaultReps": 10,
+      "defaultSets": 3,
+      "perSide": true,
+      "category": "legs",
+      "name": { "HU": "Kitörés (Lunge)", "EN": "Lunge" },
+      "targetMuscles": { "HU": "Négyfejű combizom, farizom, combhajlító", "EN": "Quadriceps, glutes, hamstrings" },
+      "description": {
+        "HU": "Állásból lépj előre egy nagyot, engedd le a hátsó térded majdnem a padlóig (mindkét térd 90°). Nyomd vissza magad állásba. Ismétlés egy lábbal, csere.",
+        "EN": "From standing, step forward into a big stride, lower the back knee almost to the floor (both knees 90°). Push back to standing. Reps on one leg, then switch."
+      },
+      "tips": {
+        "HU": "Felsőtest egyenes, ne dőlj előre. Egyensúly-gond: végezd egy fal mellett.",
+        "EN": "Keep your torso upright, don't lean forward. Balance issues: do it next to a wall."
+      }
+    },
+    {
+      "id": "reverseplank",
+      "icon": "🌉",
+      "type": "timed",
+      "defaultDuration": 30,
+      "defaultSets": 3,
+      "category": "back",
+      "name": { "HU": "Fordított Plank", "EN": "Reverse Plank" },
+      "targetMuscles": { "HU": "Hátsó lánc: farizom, combhajlító, hát, hátsó váll", "EN": "Posterior chain: glutes, hamstrings, back, rear delts" },
+      "description": {
+        "HU": "Ülj a padlóra, lábak előre nyújtva, tenyerek a csípő mögött. Emeld fel a csípőd, hogy a tested egyenes vonal legyen a sarkadtól a válladig. Tartsd.",
+        "EN": "Sit on the floor, legs extended forward, palms behind your hips. Lift your hips so the body forms a straight line from heels to shoulders. Hold."
+      },
+      "tips": {
+        "HU": "Mellkas nyitva, ne ess össze a vállnál. Ha a csukló fáj: ujjak mutassanak előre vagy oldalra.",
+        "EN": "Keep the chest open, don't collapse at the shoulders. If wrists hurt: point fingers forward or to the side."
+      }
+    },
+    {
+      "id": "cooldown",
+      "icon": "🧘",
+      "type": "timed",
+      "defaultDuration": 180,
+      "defaultSets": 1,
+      "category": "cooldown",
+      "name": { "HU": "Levezetés & Nyújtás", "EN": "Cool-down & Stretch" },
+      "targetMuscles": { "HU": "Teljes test, regeneráció", "EN": "Full body, recovery" },
+      "description": {
+        "HU": "Combhajlító nyújtás (30 mp/oldal) → csípőhajlító nyújtás térdeplésből (30 mp/oldal) → gyermekpóz (30 mp) → mellnyújtás ajtófélfánál (30 mp).",
+        "EN": "Hamstring stretch (30s/side) → kneeling hip-flexor stretch (30s/side) → child's pose (30s) → chest stretch at a door frame (30s)."
+      },
+      "tips": {
+        "HU": "Ne hagyd ki. 49 évesen a nyújtás nem opcionális – ez tartja karban az ízületeket.",
+        "EN": "Don't skip it. Stretching keeps your joints healthy — it's not optional."
+      }
+    }
+  ]
+}
